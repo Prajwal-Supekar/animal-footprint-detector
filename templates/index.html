@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="classify-wrap">
+
+  <h2 class="classify-title">Footprint Classifier</h2>
+  <p class="classify-sub">
+    Upload a footprint image to identify the animal and assess risk level
+  </p>
+
+  <!-- ── Drop-zone ────────────────────────── -->
+  <div class="drop-zone" id="dropZone">
+    <input
+      type="file"
+      id="imageUpload"
+      name="file"
+      accept=".png,.jpg,.jpeg,.gif,.bmp"
+    >
+
+    <!-- Radar animation -->
+    <div class="radar">
+      <div class="radar-outer"></div>
+      <div class="radar-inner"></div>
+      <div class="radar-pulse"></div>
+      <div class="radar-sweep"></div>
+      <div class="radar-icon">🐾</div>
+    </div>
+
+    <span class="drop-label">Drop footprint image here</span>
+    <span class="drop-hint">or click anywhere to browse files</span>
+
+    <div class="format-row">
+      <span class="fmt">PNG</span>
+      <span class="fmt">JPG</span>
+      <span class="fmt">GIF</span>
+      <span class="fmt">BMP</span>
+    </div>
+  </div>
+
+  <!-- ── Preview ──────────────────────────── -->
+  <div class="preview-section" id="previewSection">
+    <div class="preview-wrap">
+      <img id="previewImg" class="preview-img" src="" alt="Footprint preview">
+
+      <!-- Scanline overlay (shown while analysing) -->
+      <div class="scan-overlay" id="scanOverlay">
+        <div class="scan-line"></div>
+        <div class="scan-corner sc-tl"></div>
+        <div class="scan-corner sc-tr"></div>
+        <div class="scan-corner sc-bl"></div>
+        <div class="scan-corner sc-br"></div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary analyse-btn" id="analyseBtn">
+      Analyse Footprint
+    </button>
+  </div>
+
+  <!-- ── Loader ───────────────────────────── -->
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <p class="loader-label">SCANNING FOOTPRINT…</p>
+  </div>
+
+  <!-- ── Result ───────────────────────────── -->
+  <div class="result-section" id="resultSection">
+    <div id="resultBox"></div>
+  </div>
+
+</div>
+
+{% endblock %}

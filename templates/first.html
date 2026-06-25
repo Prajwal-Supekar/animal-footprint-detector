@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WildTrack — Animal Footprint Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    /* Extra perspective depth for hero text */
+    .hero-title {
+      transform-style: preserve-3d;
+      perspective: 800px;
+    }
+    /* Stagger fade-in for hero elements */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+    .hero-title   { animation: fadeUp 0.7s 0.1s ease both; }
+    .hero-desc    { animation: fadeUp 0.7s 0.22s ease both; }
+    .hero-actions { animation: fadeUp 0.7s 0.34s ease both; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ───────────────────────── -->
+  <nav class="nav">
+    <a href="{{ url_for('first') }}" class="nav-logo">
+      <div class="nav-logo-icon">🐾</div>
+      <div>
+        <span class="nav-logo-text">WildTrack</span>
+        <span class="nav-logo-subtitle">Detection System</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('first') }}" class="active">Home</a></li>
+      <li><a href="{{ url_for('login') }}">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────── -->
+  <section class="hero">
+
+    <!-- Floating paw-print particles -->
+    <div class="paw-particles" aria-hidden="true">
+
+      {% set paws = [
+        {'left':'6%',  'sz':'28px', 'dur':'14s', 'delay':'0s',   'dx':'30px',   'r0':'10deg',  'r1':'55deg' },
+        {'left':'16%', 'sz':'18px', 'dur':'19s', 'delay':'-5s',  'dx':'-20px',  'r0':'-15deg', 'r1':'40deg' },
+        {'left':'28%', 'sz':'42px', 'dur':'22s', 'delay':'-11s', 'dx':'50px',   'r0':'5deg',   'r1':'-30deg'},
+        {'left':'44%', 'sz':'22px', 'dur':'16s', 'delay':'-3s',  'dx':'-35px',  'r0':'20deg',  'r1':'70deg' },
+        {'left':'60%', 'sz':'36px', 'dur':'20s', 'delay':'-8s',  'dx':'25px',   'r0':'-10deg', 'r1':'45deg' },
+        {'left':'74%', 'sz':'24px', 'dur':'17s', 'delay':'-1s',  'dx':'-15px',  'r0':'30deg',  'r1':'-50deg'},
+        {'left':'85%', 'sz':'48px', 'dur':'24s', 'delay':'-14s', 'dx':'40px',   'r0':'-5deg',  'r1':'25deg' },
+        {'left':'93%', 'sz':'20px', 'dur':'13s', 'delay':'-7s',  'dx':'-30px',  'r0':'15deg',  'r1':'80deg' }
+      ] %}
+
+      {% for p in paws %}
+      <div class="paw-particle"
+           style="left:{{ p.left }};
+                  --sz:{{ p.sz }};
+                  --dur:{{ p.dur }};
+                  --delay:{{ p.delay }};
+                  --dx:{{ p.dx }};
+                  --r0:{{ p.r0 }};
+                  --r1:{{ p.r1 }};">
+        <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="50" cy="58" rx="24" ry="18"/>
+          <ellipse cx="20" cy="36" rx="12" ry="9"/>
+          <ellipse cx="38" cy="24" rx="11" ry="9"/>
+          <ellipse cx="62" cy="24" rx="11" ry="9"/>
+          <ellipse cx="80" cy="36" rx="12" ry="9"/>
+        </svg>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">ML-Powered Detection System v2.0</div>
+
+      <h1 class="hero-title">
+        Identify Wildlife<br>by Their <span class="accent">Footprints</span>
+      </h1>
+
+      <p class="hero-desc">
+        Advanced image processing and probabilistic neural networks
+        classify animal footprints in seconds, instantly flagging
+        dangerous species for field safety.
+      </p>
+
+      <div class="hero-actions">
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Get Started →</a>
+        <a href="#about" class="btn btn-outline">How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Feature Cards ─────────────────────── -->
+  <div class="features">
+
+    <div class="card feature-card card-tilt">
+      <div class="card-inner">
+        <div class="feat-icon">🔬</div>
+        <h3 class="feat-title">Multi-Step Preprocessing</h3>
+        <p class="feat-desc">
+          Grayscale conversion, Canny edge detection, and Gabor
+          filter feature extraction prepare each image for
+          high-confidence classification.
+        </p>
+      </div>
+    </div>
+
+    <div class="card feature-card card-tilt">
+      <div class="card-inner">
+        <div class="feat-icon">🧠</div>
+        <h3 class="feat-title">Neural Classification</h3>
+        <p class="feat-desc">
+          Probabilistic Neural Network (PNN) trained on 1 000+
+          labelled footprint samples achieves 96 % test accuracy
+          across 8 animal classes.
+        </p>
+      </div>
+    </div>
+
+    <div class="card feature-card card-tilt">
+      <div class="card-inner">
+        <div class="feat-icon">⚡</div>
+        <h3 class="feat-title">Instant Risk Assessment</h3>
+        <p class="feat-desc">
+          Every detection is paired with a three-tier risk rating —
+          Low, Medium, High — so field teams can act immediately
+          without guesswork.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Abstract ──────────────────────────── -->
+  <div id="about" class="abstract">
+    <div class="card" style="padding: 44px 48px;">
+      <span class="section-pill">Project Abstract</span>
+      <h2 class="section-heading">How the System Works</h2>
+      <p class="section-body">
+        This project proposes an animal identification system that employs image-processing
+        techniques. Collected footprint images are preprocessed: converted to grayscale and
+        edge-detected via the Canny algorithm. Images are then segmented and Gabor filters
+        extract discriminative texture features. After extraction, features are reduced with
+        an unsupervised dimensionality-reduction model before being fed into a Probabilistic
+        Neural Network (PNN) that classifies and identifies the animal class with high reliability.
+      </p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    WildTrack Animal Footprint Detection System &copy; 2024 &nbsp;·&nbsp; Powered by InceptionV3 + PNN
+  </footer>
+
+  <!-- 3-D tilt JS (inline, no jQuery needed) -->
+  <script>
+    document.querySelectorAll('.card-tilt').forEach(card => {
+      const inner = card.querySelector('.card-inner');
+      if (!inner) return;
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width  - 0.5;
+        const y = (e.clientY - r.top)  / r.height - 0.5;
+        inner.style.transform =
+          `rotateY(${x * 14}deg) rotateX(${-y * 10}deg) scale(1.04)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        inner.style.transform = '';
+      });
+    });
+  </script>
+
+</body>
+</html>

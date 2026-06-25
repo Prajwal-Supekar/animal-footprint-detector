@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — WildTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0)    scale(1);    }
+    }
+    .login-card { animation: cardIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+    /* Shake animation on wrong credentials */
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px); }
+      60%      { transform: translateX(-6px); }
+      80%      { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.4s ease; }
+
+    /* Paw watermark behind the card */
+    .login-bg-paw {
+      position: fixed; bottom: -60px; right: -60px;
+      width: 380px; height: 380px; opacity: 0.03; pointer-events: none; z-index: 0;
+    }
+    .login-bg-paw svg { fill: var(--accent); width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ───────────────────────── -->
+  <nav class="nav">
+    <a href="{{ url_for('first') }}" class="nav-logo">
+      <div class="nav-logo-icon">🐾</div>
+      <div>
+        <span class="nav-logo-text">WildTrack</span>
+        <span class="nav-logo-subtitle">Detection System</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('first') }}">Home</a></li>
+      <li><a href="{{ url_for('login') }}" class="active">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Decorative paw watermark -->
+  <div class="login-bg-paw" aria-hidden="true">
+    <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="50" cy="58" rx="24" ry="18"/>
+      <ellipse cx="20" cy="36" rx="12" ry="9"/>
+      <ellipse cx="38" cy="24" rx="11" ry="9"/>
+      <ellipse cx="62" cy="24" rx="11" ry="9"/>
+      <ellipse cx="80" cy="36" rx="12" ry="9"/>
+    </svg>
+  </div>
+
+  <!-- ── Login card ────────────────────────── -->
+  <main class="login-page">
+    <div class="card login-card" id="loginCard">
+
+      <div class="login-emblem">🐾</div>
+      <h1 class="login-title">Welcome Back</h1>
+      <p class="login-sub">Sign in to access the detection system</p>
+
+      <div class="field">
+        <label class="field-label" for="uname">Username</label>
+        <input
+          type="text"
+          id="uname"
+          class="field-input"
+          placeholder="admin"
+          autocomplete="username"
+        >
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="pwd">Password</label>
+        <input
+          type="password"
+          id="pwd"
+          class="field-input"
+          placeholder="••••••"
+          autocomplete="current-password"
+        >
+      </div>
+
+      <div id="loginError" class="login-error"></div>
+
+      <button type="button" class="btn btn-primary btn-full" style="margin-top:8px;" onclick="doLogin()">
+        Sign In →
+      </button>
+
+    </div>
+  </main>
+
+  <script>
+    function doLogin() {
+      var uname = document.getElementById('uname').value.trim();
+      var pwd   = document.getElementById('pwd').value;
+      var card  = document.getElementById('loginCard');
+      var errEl = document.getElementById('loginError');
+
+      if (uname === 'admin' && pwd === 'admin') {
+        window.location.href = "{{ url_for('index') }}";
+      } else {
+        // Shake card and show error
+        errEl.textContent   = 'Invalid credentials — please try again.';
+        errEl.style.display = 'block';
+        card.classList.remove('shake');
+        void card.offsetWidth; // force reflow to restart animation
+        card.classList.add('shake');
+
+        // Red border flash on inputs
+        ['uname','pwd'].forEach(id => {
+          const el = document.getElementById(id);
+          el.style.borderColor = 'rgba(248,113,113,0.6)';
+          setTimeout(() => { el.style.borderColor = ''; }, 1400);
+        });
+      }
+    }
+
+    // Allow Enter key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') doLogin();
+    });
+  </script>
+
+</body>
+</html>

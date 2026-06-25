@@ -1,0 +1,10 @@
+bear
+wolf
+chicken
+cow
+tiger
+duck
+horse
+rabbit
+rat
+squirrel
