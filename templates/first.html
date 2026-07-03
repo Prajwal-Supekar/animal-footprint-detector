@@ -6,12 +6,10 @@
   <title>WildTrack — Animal Footprint Detection</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <style>
-    /* Extra perspective depth for hero text */
     .hero-title {
       transform-style: preserve-3d;
       perspective: 800px;
     }
-    /* Stagger fade-in for hero elements */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(28px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -20,11 +18,50 @@
     .hero-title   { animation: fadeUp 0.7s 0.1s ease both; }
     .hero-desc    { animation: fadeUp 0.7s 0.22s ease both; }
     .hero-actions { animation: fadeUp 0.7s 0.34s ease both; }
+
+    /* Hero overlays for depth */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(5,5,5,0.10) 0%,
+        rgba(5,5,5,0.04) 35%,
+        rgba(5,5,5,0.02) 50%,
+        rgba(5,5,5,0.08) 75%,
+        rgba(5,5,5,0.15) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Moonlight rays on hero */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 70% 50% at 72% 15%, rgba(46,204,113,0.07) 0%, transparent 50%) no-repeat,
+        radial-gradient(ellipse 35% 25% at 20% 20%, rgba(82,183,136,0.03) 0%, transparent 45%) no-repeat;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .features, .abstract, .footer {
+      position: relative;
+      z-index: 2;
+    }
   </style>
 </head>
 <body>
 
-  <!-- ── Navigation ───────────────────────── -->
+  <!-- Navigation -->
   <nav class="nav">
     <a href="{{ url_for('first') }}" class="nav-logo">
       <div class="nav-logo-icon">🐾</div>
@@ -36,10 +73,12 @@
     <ul class="nav-links">
       <li><a href="{{ url_for('first') }}" class="active">Home</a></li>
       <li><a href="{{ url_for('login') }}">Login</a></li>
+      <li><a href="{{ url_for('index') }}">Classify</a></li>
+      <li><a href="{{ url_for('chart') }}">Analytics</a></li>
     </ul>
   </nav>
 
-  <!-- ── Hero ─────────────────────────────── -->
+  <!-- Hero -->
   <section class="hero">
 
     <!-- Floating paw-print particles -->
@@ -59,12 +98,12 @@
       {% for p in paws %}
       <div class="paw-particle"
            style="left:{{ p.left }};
-                  --sz:{{ p.sz }};
-                  --dur:{{ p.dur }};
-                  --delay:{{ p.delay }};
-                  --dx:{{ p.dx }};
-                  --r0:{{ p.r0 }};
-                  --r1:{{ p.r1 }};">
+                   --sz:{{ p.sz }};
+                   --dur:{{ p.dur }};
+                   --delay:{{ p.delay }};
+                   --dx:{{ p.dx }};
+                   --r0:{{ p.r0 }};
+                   --r1:{{ p.r1 }};">
         <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="50" cy="58" rx="24" ry="18"/>
           <ellipse cx="20" cy="36" rx="12" ry="9"/>
@@ -96,9 +135,8 @@
     </div>
   </section>
 
-  <!-- ── Feature Cards ─────────────────────── -->
+  <!-- Feature Cards -->
   <div class="features">
-
     <div class="card feature-card card-tilt">
       <div class="card-inner">
         <div class="feat-icon">🔬</div>
@@ -110,7 +148,6 @@
         </p>
       </div>
     </div>
-
     <div class="card feature-card card-tilt">
       <div class="card-inner">
         <div class="feat-icon">🧠</div>
@@ -122,7 +159,6 @@
         </p>
       </div>
     </div>
-
     <div class="card feature-card card-tilt">
       <div class="card-inner">
         <div class="feat-icon">⚡</div>
@@ -134,10 +170,9 @@
         </p>
       </div>
     </div>
-
   </div>
 
-  <!-- ── Abstract ──────────────────────────── -->
+  <!-- Abstract -->
   <div id="about" class="abstract">
     <div class="card" style="padding: 44px 48px;">
       <span class="section-pill">Project Abstract</span>
@@ -157,7 +192,7 @@
     WildTrack Animal Footprint Detection System &copy; 2024 &nbsp;·&nbsp; Powered by InceptionV3 + PNN
   </footer>
 
-  <!-- 3-D tilt JS (inline, no jQuery needed) -->
+  <!-- 3-D tilt -->
   <script>
     document.querySelectorAll('.card-tilt').forEach(card => {
       const inner = card.querySelector('.card-inner');

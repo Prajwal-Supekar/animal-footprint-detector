@@ -27,6 +27,10 @@ instance/
 *.gif
 *.bmp
 
+# Allow static background images
+!static/img/*.jpg
+!static/img/*.png
+
 # OS
 .DS_Store
 Thumbs.db
